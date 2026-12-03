@@ -8,7 +8,7 @@ import { Bloom, SkyHeading, SkyOrnament } from './SkyDecor';
 
 // The Firestore project may be shared with other invitation sites, so every wish
 // is tagged and only this couple's wishes are shown.
-const COUPLE_ID = 'nethmi-ravindu-2027';
+const COUPLE_ID = 'dayara-lasindu-2027';
 
 interface Wish {
   id: string;
@@ -18,7 +18,7 @@ interface Wish {
 }
 
 const fieldClass =
-  'w-full bg-white/80 text-[#1b3f66] border border-[#5b9bd5]/40 rounded-xl px-5 py-4 font-sans focus:ring-2 focus:ring-[#5b9bd5]/40 focus:border-[#2f6aa3] outline-none transition-all placeholder:text-[#24476b]/40';
+  'w-full bg-white/80 text-[#2F3C6E] border border-[#7186C8]/40 rounded-xl px-5 py-4 font-sans focus:ring-2 focus:ring-[#7186C8]/40 focus:border-[#4E62A6] outline-none transition-all placeholder:text-[#37447A]/40';
 
 const formatDate = (d: Date) =>
   d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
@@ -95,7 +95,7 @@ export const Wishes: React.FC = () => {
     <section
       id="wishes"
       aria-label="Wishes"
-      className="w-full pt-36 pb-44 sm:pt-44 sm:pb-56 md:pt-52 md:pb-64 relative overflow-hidden bg-[#e3eff9]"
+      className="w-full pt-36 pb-44 sm:pt-44 sm:pb-56 md:pt-52 md:pb-64 relative overflow-hidden bg-[#E6EAF7]"
       style={{ backgroundImage: `url('/sky/hero-clouds.jpg')`, backgroundSize: 'cover', backgroundPosition: 'center' }}
     >
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(255,255,255,0.7)_0%,rgba(255,255,255,0.2)_60%,transparent_85%)]" />
@@ -147,7 +147,7 @@ export const Wishes: React.FC = () => {
           <SkyHeading className="text-6xl md:text-8xl">Wishes</SkyHeading>
           <SkyOrnament label="For the happy couple" className="mt-2 [&>div]:w-8 sm:[&>div]:w-16 md:[&>div]:w-24" />
           <p className="text-sm md:text-base text-ink font-serif italic mt-6 max-w-xl px-2 leading-relaxed">
-            Leave a blessing, a memory or a few kind words for Nethmi &amp; Ravindu as they begin their forever.
+            Leave a blessing, a memory or a few kind words for Dayara &amp; Lasindu as they begin their forever.
           </p>
         </motion.div>
 
@@ -160,7 +160,7 @@ export const Wishes: React.FC = () => {
           transition={{ duration: 0.8, delay: 0.15 }}
         >
           <form onSubmit={handleSubmit} className="relative glass-sky rounded-[32px] p-6 sm:p-10 space-y-5">
-            <div className="absolute inset-3 border border-[#5b9bd5]/25 rounded-[24px] pointer-events-none" />
+            <div className="absolute inset-3 border border-[#7186C8]/25 rounded-[24px] pointer-events-none" />
             <input
               type="text"
               placeholder="Your name"
@@ -180,7 +180,7 @@ export const Wishes: React.FC = () => {
                 onChange={(e) => setMessage(e.target.value)}
                 disabled={isSubmitting}
               />
-              <span className="absolute bottom-3 right-4 text-[10px] text-[#24476b]/50">{message.length}/500</span>
+              <span className="absolute bottom-3 right-4 text-[10px] text-[#37447A]/50">{message.length}/500</span>
             </div>
             {error && <p className="relative text-red-600 text-sm text-center">{error}</p>}
             <button
@@ -219,7 +219,7 @@ export const Wishes: React.FC = () => {
                     animate={{ opacity: 1, y: 0, scale: 1 }}
                     transition={{ duration: 0.5, delay: Math.min(i, 6) * 0.05 }}
                   >
-                    <Quote className="absolute top-4 right-4 w-8 h-8 text-[#5b9bd5]/20" />
+                    <Quote className="absolute top-4 right-4 w-8 h-8 text-[#7186C8]/20" />
                     <p className="font-serif italic text-ink text-sm md:text-base leading-relaxed whitespace-pre-line break-words">
                       “{w.message}”
                     </p>
@@ -228,8 +228,8 @@ export const Wishes: React.FC = () => {
                         {w.name.charAt(0).toUpperCase()}
                       </div>
                       <div className="min-w-0">
-                        <p className="text-[#1b3f66] font-medium text-sm truncate">{w.name}</p>
-                        <p className="text-[10px] text-[#2f6aa3]/70 tracking-wider uppercase">{formatDate(w.createdAt)}</p>
+                        <p className="text-[#2F3C6E] font-medium text-sm truncate">{w.name}</p>
+                        <p className="text-[10px] text-[#4E62A6]/70 tracking-wider uppercase">{formatDate(w.createdAt)}</p>
                       </div>
                     </div>
                   </motion.article>
@@ -240,7 +240,7 @@ export const Wishes: React.FC = () => {
               <div className="text-center mt-6">
                 <button
                   onClick={() => setShowAll((s) => !s)}
-                  className="rounded-full border border-[#2f6aa3]/40 bg-white/70 px-8 py-3 text-[#2f6aa3] text-xs uppercase tracking-[0.25em] hover:bg-white transition-all"
+                  className="rounded-full border border-[#4E62A6]/40 bg-white/70 px-8 py-3 text-[#4E62A6] text-xs uppercase tracking-[0.25em] hover:bg-white transition-all"
                 >
                   {showAll ? 'Show fewer' : `View all ${wishes.length} wishes`}
                 </button>

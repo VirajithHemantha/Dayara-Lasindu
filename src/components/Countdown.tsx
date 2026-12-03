@@ -34,7 +34,7 @@ export const Countdown: React.FC<CountdownProps> = ({ targetDate }) => {
 
   return (
     <section
-      className="w-full pt-10 pb-40 sm:pb-52 md:pb-64 overflow-hidden relative bg-[#eef5fc]"
+      className="w-full pt-10 pb-40 sm:pb-52 md:pb-64 overflow-hidden relative bg-[#F0F2FA]"
       style={{ backgroundImage: 'url("/sky/bow-sky.jpg")', backgroundSize: 'cover', backgroundPosition: 'center' }}
     >
       {/* Watercolour meadow (from "download (8)"), mirror-tiled along the bottom */}
@@ -83,12 +83,12 @@ export const Countdown: React.FC<CountdownProps> = ({ targetDate }) => {
                 key={item.label}
                 className="glass-sky flex flex-col items-center justify-center aspect-[3/4] rounded-t-full rounded-b-[28px] relative overflow-hidden"
               >
-                <div className="absolute inset-1.5 rounded-t-full rounded-b-[24px] border border-[#5b9bd5]/30 pointer-events-none" />
+                <div className="absolute inset-1.5 rounded-t-full rounded-b-[24px] border border-[#7186C8]/30 pointer-events-none" />
                 <div className="relative h-10 sm:h-16 md:h-20 overflow-hidden flex items-center">
                   <AnimatePresence mode="popLayout">
                     <motion.span
                       key={item.value}
-                      className="block font-serif text-3xl sm:text-5xl md:text-6xl text-[#1b3f66]"
+                      className="block font-serif text-3xl sm:text-5xl md:text-6xl text-[#2F3C6E]"
                       style={{ fontVariantNumeric: 'tabular-nums' }}
                       initial={{ y: -30, opacity: 0 }}
                       animate={{ y: 0, opacity: 1 }}
@@ -100,7 +100,7 @@ export const Countdown: React.FC<CountdownProps> = ({ targetDate }) => {
                   </AnimatePresence>
                 </div>
                 <div className="w-6 sm:w-10 h-[1px] bg-[#C9A54C]/70 my-2" />
-                <div className="text-[9px] sm:text-xs text-[#2f6aa3] font-medium uppercase tracking-[0.2em]">{item.label}</div>
+                <div className="text-[9px] sm:text-xs text-[#4E62A6] font-medium uppercase tracking-[0.2em]">{item.label}</div>
               </div>
             ))}
           </motion.div>

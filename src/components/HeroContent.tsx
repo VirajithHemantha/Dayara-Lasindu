@@ -2,6 +2,7 @@ import React, { useMemo, useRef } from 'react';
 import { motion, useScroll, useTransform } from 'motion/react';
 import { ChevronDown } from 'lucide-react';
 import { SkyOrnament } from './SkyDecor';
+import { readGuestFromUrl } from '../guest';
 
 /**
  * Hero built from layers of the "download (7)" watercolour:
@@ -32,7 +33,7 @@ const ArchFrame: React.FC = () => (
     <motion.path
       d="M2,99 L2,30 A48,29 0 0 1 98,30 L98,99 Z"
       fill="none"
-      stroke="#5b9bd5"
+      stroke="#7186C8"
       strokeWidth="1.2"
       vectorEffect="non-scaling-stroke"
       initial={{ pathLength: 0, opacity: 0 }}
@@ -82,31 +83,7 @@ const Sparkles: React.FC = () => {
 };
 
 export const HeroContent: React.FC = () => {
-  const searchParams = new URLSearchParams(window.location.search);
-  const prefix = searchParams.get('prefix');
-  const name = searchParams.get('name');
-
-  const getDisplayName = (p: string, n: string) => {
-    const trimmedName = n.trim();
-    if (!trimmedName) return '';
-    switch (p) {
-      case 'Mr.': return `Mr. ${trimmedName}`;
-      case 'Mrs.': return `Mrs. ${trimmedName}`;
-      case 'Miss': return `Miss ${trimmedName}`;
-      case 'Mr. & Mrs.': return `Mr. & Mrs. ${trimmedName}`;
-      case 'Family': return `${trimmedName} and Family`;
-      case 'Dear': return trimmedName;
-      default: return p ? `${p} ${trimmedName}` : trimmedName;
-    }
-  };
-
-  let guestNameString = '';
-  const pathname = window.location.pathname.slice(1);
-  if (pathname && pathname !== 'admin') {
-    guestNameString = getDisplayName(prefix || '', decodeURIComponent(pathname));
-  } else if (prefix || name) {
-    guestNameString = getDisplayName(prefix || '', name || '');
-  }
+  const guestNameString = readGuestFromUrl();
 
   // Parallax: garland lifts away, meadow sinks, content drifts slower
   const ref = useRef<HTMLElement>(null);
@@ -120,7 +97,7 @@ export const HeroContent: React.FC = () => {
     <section
       ref={ref}
       aria-label="Hero"
-      className="relative w-full min-h-[100dvh] overflow-hidden flex items-center justify-center bg-[#e6f1fb]"
+      className="relative w-full min-h-[100dvh] overflow-hidden flex items-center justify-center bg-[#E9ECF8]"
     >
       {/* Sky base */}
       <motion.div
@@ -171,8 +148,9 @@ export const HeroContent: React.FC = () => {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 1, delay: 1.2 }}
           >
-            <p className="text-[10px] sm:text-xs uppercase tracking-[0.3em] font-sans text-[#2f6aa3]">We cordially invite</p>
-            <p className="font-serif text-xl sm:text-3xl text-[#1b3f66]">{guestNameString}</p>
+            <p className="text-[10px] sm:text-xs uppercase tracking-[0.3em] font-sans text-[#4E62A6]">We cordially invite</p>
+            <p className="font-serif text-xl sm:text-3xl text-[#2F3C6E] my-1 break-words max-w-[80vw]">{guestNameString}</p>
+            <p className="font-serif italic text-xs sm:text-sm text-ink">to celebrate our special day with us</p>
           </motion.div>
         )}
 
@@ -180,12 +158,12 @@ export const HeroContent: React.FC = () => {
           {/* Soft rotating halo of light behind the arch */}
           <div
             className="absolute -inset-16 sm:-inset-24 -z-10 rounded-full opacity-70 blur-2xl animate-slow-spin pointer-events-none"
-            style={{ background: 'conic-gradient(from 0deg, rgba(142,195,236,0.0), rgba(142,195,236,0.55), rgba(255,255,255,0.0), rgba(201,165,76,0.35), rgba(142,195,236,0.0), rgba(142,195,236,0.5), rgba(142,195,236,0.0))' }}
+            style={{ background: 'conic-gradient(from 0deg, rgba(163,178,224,0.0), rgba(163,178,224,0.55), rgba(255,255,255,0.0), rgba(201,165,76,0.35), rgba(163,178,224,0.0), rgba(163,178,224,0.5), rgba(163,178,224,0.0))' }}
             aria-hidden="true"
           />
           {/* Frosted glass arch body */}
           <motion.div
-            className="absolute inset-0 bg-white/45 backdrop-blur-md shadow-[0_30px_70px_-20px_rgba(31,78,121,0.45)]"
+            className="absolute inset-0 bg-white/45 backdrop-blur-md shadow-[0_30px_70px_-20px_rgba(50,62,112,0.45)]"
             style={{ borderRadius: '50% 50% 0 0 / 29% 29% 0 0' }}
             initial={{ opacity: 0, scale: 0.92 }}
             animate={{ opacity: 1, scale: 1 }}
@@ -213,7 +191,7 @@ export const HeroContent: React.FC = () => {
 
           <div className="relative">
             <motion.p
-              className="text-[10px] sm:text-xs tracking-[0.4em] uppercase font-sans text-[#2f6aa3] font-medium"
+              className="text-[10px] sm:text-xs tracking-[0.4em] uppercase font-sans text-[#4E62A6] font-medium"
               initial={{ opacity: 0, y: 15 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 1, delay: 1.4 }}
@@ -236,7 +214,7 @@ export const HeroContent: React.FC = () => {
                 animate={{ opacity: 1, x: 0, filter: 'blur(0px)' }}
                 transition={{ duration: 1.6, delay: 1.8, ease: 'easeOut' }}
               >
-                Nethmi
+                Dayara
               </motion.h1>
               <motion.span
                 className="font-names text-4xl sm:text-5xl text-[#C9A54C] leading-none -my-2 drop-shadow-[0_2px_6px_rgba(201,165,76,0.5)]"
@@ -252,7 +230,7 @@ export const HeroContent: React.FC = () => {
                 animate={{ opacity: 1, x: 0, filter: 'blur(0px)' }}
                 transition={{ duration: 1.6, delay: 2.1, ease: 'easeOut' }}
               >
-                Ravindu
+                Lasindu
               </motion.h1>
             </div>
 
@@ -262,17 +240,17 @@ export const HeroContent: React.FC = () => {
               transition={{ duration: 1, delay: 2.8 }}
             >
               <SkyOrnament />
-              <div className="mt-4 flex items-center justify-center gap-3 sm:gap-5 font-serif text-[#1b3f66]">
-                <span className="text-[10px] sm:text-xs tracking-[0.25em] uppercase border-y border-[#5b9bd5]/50 py-1.5 w-20 sm:w-24">Wednesday</span>
+              <div className="mt-4 flex items-center justify-center gap-3 sm:gap-5 font-serif text-[#2F3C6E]">
+                <span className="text-[10px] sm:text-xs tracking-[0.25em] uppercase border-y border-[#7186C8]/50 py-1.5 w-20 sm:w-24">Thursday</span>
                 <span className="flex flex-col items-center leading-none">
-                  <span className="text-[9px] sm:text-[10px] tracking-[0.3em] uppercase text-[#2f6aa3]">January</span>
-                  <span className="text-4xl sm:text-5xl my-0.5">20</span>
-                  <span className="text-[9px] sm:text-[10px] tracking-[0.3em] text-[#2f6aa3]">2027</span>
+                  <span className="text-[9px] sm:text-[10px] tracking-[0.3em] uppercase text-[#4E62A6]">February</span>
+                  <span className="text-4xl sm:text-5xl my-0.5">11</span>
+                  <span className="text-[9px] sm:text-[10px] tracking-[0.3em] text-[#4E62A6]">2027</span>
                 </span>
-                <span className="text-[10px] sm:text-xs tracking-[0.25em] uppercase border-y border-[#5b9bd5]/50 py-1.5 w-20 sm:w-24">08:15 AM</span>
+                <span className="text-[10px] sm:text-xs tracking-[0.25em] uppercase border-y border-[#7186C8]/50 py-1.5 w-20 sm:w-24">09:00 AM</span>
               </div>
               <p className="mt-5 text-[10px] sm:text-xs tracking-[0.3em] uppercase text-ink leading-relaxed">
-                The Regent Ballroom<br />Earl's Regency · Kandy
+                Motel Vintage<br />Beliatta
               </p>
             </motion.div>
           </div>
@@ -286,7 +264,7 @@ export const HeroContent: React.FC = () => {
         animate={{ opacity: 1 }}
         transition={{ delay: 3.5, duration: 1 }}
       >
-        <div className="flex flex-col items-center animate-bounce text-[#1b3f66] bg-white/60 backdrop-blur-sm rounded-full px-4 py-1.5">
+        <div className="flex flex-col items-center animate-bounce text-[#2F3C6E] bg-white/60 backdrop-blur-sm rounded-full px-4 py-1.5">
           <p className="text-[10px] font-sans tracking-[0.25em] uppercase">Scroll</p>
           <ChevronDown className="h-4 w-4" />
         </div>

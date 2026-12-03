@@ -4,16 +4,14 @@ import { MapPin, CalendarHeart, Clock } from 'lucide-react';
 import { Bloom, SkyHeading, SkyOrnament } from './SkyDecor';
 
 const timeline = [
-  { time: '08:15 AM', label: 'Guest Arrivals' },
-  { time: '09:15 AM', label: 'Poruwa Ceremony' },
-  { time: '03:30 PM', label: 'Going Away' },
+  { time: '09:00 AM', label: 'Guest Arrivals' },
 ];
 
 export const HomecomingDetails: React.FC = () => {
   return (
     <section
       id="details"
-      className="w-full py-24 md:py-32 relative overflow-hidden bg-[#e3eff9]"
+      className="w-full py-24 md:py-32 relative overflow-hidden bg-[#E6EAF7]"
       style={{ backgroundImage: `url('/sky/petals-wall.jpg')`, backgroundSize: 'cover', backgroundPosition: 'center' }}
     >
       <div className="absolute inset-0 bg-gradient-to-b from-white/60 via-white/30 to-white/60" />
@@ -42,18 +40,18 @@ export const HomecomingDetails: React.FC = () => {
           viewport={{ once: true }}
           transition={{ duration: 1, delay: 0.2 }}
         >
-          <div className="absolute inset-3 border border-[#5b9bd5]/30 rounded-t-[188px] rounded-b-[30px] pointer-events-none" />
+          <div className="absolute inset-3 border border-[#7186C8]/30 rounded-t-[188px] rounded-b-[30px] pointer-events-none" />
           <Bloom variant={2} className="w-24 -top-10 left-1/2 -translate-x-1/2" />
 
-          <CalendarHeart className="w-9 h-9 text-[#2f6aa3] mb-3" strokeWidth={1.2} />
-          <p className="text-[11px] md:text-xs text-[#5b9bd5] tracking-[0.4em] uppercase font-medium">Wednesday</p>
-          <p className="font-serif text-[#1b3f66] text-5xl md:text-6xl my-1">20</p>
-          <p className="text-sm md:text-base font-serif text-[#2f6aa3] tracking-[0.3em] uppercase mb-10">January 2027</p>
+          <CalendarHeart className="w-9 h-9 text-[#4E62A6] mb-3" strokeWidth={1.2} />
+          <p className="text-[11px] md:text-xs text-[#7186C8] tracking-[0.4em] uppercase font-medium">Thursday</p>
+          <p className="font-serif text-[#2F3C6E] text-5xl md:text-6xl my-1">11</p>
+          <p className="text-sm md:text-base font-serif text-[#4E62A6] tracking-[0.3em] uppercase mb-10">February 2027</p>
 
           <h3 className="font-script text-sky-shimmer text-4xl md:text-5xl mb-6">Wedding Timeline</h3>
 
           <div className="w-full max-w-sm mx-auto mb-12 relative">
-            <div className="absolute left-[18px] top-2 bottom-2 w-[1px] bg-gradient-to-b from-[#5b9bd5]/0 via-[#5b9bd5] to-[#5b9bd5]/0" />
+            <div className="absolute left-[18px] top-2 bottom-2 w-[1px] bg-gradient-to-b from-[#7186C8]/0 via-[#7186C8] to-[#7186C8]/0" />
             {timeline.map((item, i) => (
               <motion.div
                 key={item.label}
@@ -63,22 +61,22 @@ export const HomecomingDetails: React.FC = () => {
                 viewport={{ once: true }}
                 transition={{ duration: 0.6, delay: 0.3 + i * 0.15 }}
               >
-                <div className="relative z-10 w-9 h-9 rounded-full bg-white border border-[#5b9bd5]/60 shadow flex items-center justify-center shrink-0">
-                  <Clock className="w-4 h-4 text-[#2f6aa3]" strokeWidth={1.5} />
+                <div className="relative z-10 w-9 h-9 rounded-full bg-white border border-[#7186C8]/60 shadow flex items-center justify-center shrink-0">
+                  <Clock className="w-4 h-4 text-[#4E62A6]" strokeWidth={1.5} />
                 </div>
-                <div className="flex-1 flex items-center justify-between gap-3 border-b border-[#5b9bd5]/25 pb-3">
+                <div className="flex-1 flex items-center justify-between gap-3 border-b border-[#7186C8]/25 pb-3">
                   <span className="font-sans text-xs md:text-sm tracking-[0.2em] uppercase text-ink text-left">{item.label}</span>
-                  <span className="font-serif text-[#1b3f66] text-lg md:text-xl whitespace-nowrap">{item.time}</span>
+                  <span className="font-serif text-[#2F3C6E] text-lg md:text-xl whitespace-nowrap">{item.time}</span>
                 </div>
               </motion.div>
             ))}
           </div>
 
-          <MapPin className="w-7 h-7 text-[#2f6aa3] mb-2" strokeWidth={1.2} />
-          <p className="text-xl md:text-2xl font-serif text-[#1b3f66]">The Regent Ballroom</p>
-          <p className="text-[11px] md:text-sm text-[#2f6aa3] tracking-[0.25em] uppercase mt-1 mb-5">Earl's Regency, Kandy</p>
+          <MapPin className="w-7 h-7 text-[#4E62A6] mb-2" strokeWidth={1.2} />
+          <p className="text-xl md:text-2xl font-serif text-[#2F3C6E]">Motel Vintage</p>
+          <p className="text-[11px] md:text-sm text-[#4E62A6] tracking-[0.25em] uppercase mt-1 mb-5">Beliatta</p>
           <a
-            href="https://www.google.com/maps/search/?api=1&query=Earl's+Regency+Hotel+Kandy"
+            href="https://maps.app.goo.gl/xEju5aFRD3sDscGGA?g_st=awb"
             target="_blank"
             rel="noopener noreferrer"
             className="btn-sky inline-flex items-center gap-2 px-8 py-3 rounded-full"

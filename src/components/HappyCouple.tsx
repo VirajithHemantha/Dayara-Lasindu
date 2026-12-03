@@ -2,40 +2,22 @@ import React from 'react';
 import { motion } from 'motion/react';
 import { Bloom, SkyHeading, SkyOrnament } from './SkyDecor';
 
-/** Oval portrait medallion with layered sky/gold rings. */
-const Medallion: React.FC<{ image: string; alt: string; flower: 1 | 2 }> = ({ image, alt, flower }) => (
-  <div className="relative w-32 sm:w-40 md:w-48 aspect-[3/4] shrink-0">
-    <div className="absolute -inset-2 rounded-[50%] border border-[#C9A54C]/60" />
-    <div className="absolute inset-0 rounded-[50%] glass-sky flex items-center justify-center overflow-hidden">
-      <img src={image} alt={alt} loading="lazy" className="absolute inset-1.5 w-[calc(100%-12px)] h-[calc(100%-12px)] rounded-[50%] object-cover object-[50%_20%]" />
-      <div className="absolute inset-1.5 rounded-[50%] border border-white/70 pointer-events-none" />
-    </div>
-    <img
-      src={`/sky/flower-${flower}.png`}
-      alt=""
-      aria-hidden="true"
-      className="absolute -bottom-6 left-1/2 -translate-x-1/2 w-16 sm:w-20 animate-sway drop-shadow-lg"
-    />
-  </div>
-);
-
 const Person: React.FC<{ name: string; role: string; parents: React.ReactNode }> = ({ name, role, parents }) => (
   <div className="flex-1 min-w-0 w-full text-center">
-    <h3 className="font-serif text-[#1b3f66] text-3xl sm:text-4xl md:text-5xl tracking-[0.12em] sm:tracking-[0.15em] uppercase break-words">{name}</h3>
+    <h3 className="font-serif text-[#2F3C6E] text-3xl sm:text-4xl md:text-5xl tracking-[0.12em] sm:tracking-[0.15em] uppercase break-words">{name}</h3>
     <SkyOrnament label={role} className="my-4 [&>div]:w-8 sm:[&>div]:w-16 md:[&>div]:w-24" />
     <p className="font-serif text-ink text-sm sm:text-base md:text-lg leading-relaxed italic px-2 sm:px-0">{parents}</p>
   </div>
 );
 
-// Stacked (portrait on top) on phones, side-by-side from tablets up
 const cardClass =
-  'w-full glass-sky rounded-[32px] px-5 pt-10 pb-9 sm:p-10 flex flex-col items-center gap-10 sm:gap-10';
+  'w-full max-w-2xl glass-sky rounded-[32px] px-5 py-10 sm:p-12 flex flex-col items-center';
 
 export const HappyCouple: React.FC = () => {
   return (
     <section
       aria-label="The happy couple"
-      className="w-full py-24 md:py-32 relative overflow-hidden flex items-center justify-center min-h-[100dvh] bg-[#dcebf7]"
+      className="w-full py-24 md:py-32 relative overflow-hidden flex items-center justify-center min-h-[100dvh] bg-[#DEE3F5]"
       style={{
         backgroundImage: `url('/sky/chiffon-frame.jpg')`,
         backgroundSize: 'cover',
@@ -62,33 +44,31 @@ export const HappyCouple: React.FC = () => {
         </motion.div>
 
         <motion.div
-          className={`${cardClass} sm:flex-row mb-10 sm:mb-14`}
+          className={`${cardClass} mb-10 sm:mb-14`}
           initial={{ opacity: 0, x: -50 }}
           whileInView={{ opacity: 1, x: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 1 }}
         >
-          <Medallion image="/sky/groom-sample.webp" alt="The groom" flower={1} />
           <Person
-            name="Ravindu"
+            name="Lasindu"
             role="The Groom"
-            parents={<>Son of Mr. Sunil Perera &amp;<br className="hidden sm:block" /> Mrs. Kamala Perera</>}
+            parents={<>Son of<br className="hidden sm:block" /> Mr. &amp; Mrs. Liyanagama</>}
           />
         </motion.div>
 
         <motion.div
-          className={`${cardClass} flex-col-reverse sm:flex-row`}
+          className={cardClass}
           initial={{ opacity: 0, x: 50 }}
           whileInView={{ opacity: 1, x: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 1 }}
         >
           <Person
-            name="Nethmi"
+            name="Dayara"
             role="The Bride"
-            parents={<>Daughter of Mr. Ajith Fernando &amp;<br className="hidden sm:block" /> Mrs. Dilani Fernando</>}
+            parents={<>Daughter of<br className="hidden sm:block" /> Mr. &amp; Mrs. Dayarathna</>}
           />
-          <Medallion image="/sky/bride-sample.webp" alt="The bride" flower={2} />
         </motion.div>
       </div>
     </section>

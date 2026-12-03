@@ -8,7 +8,7 @@ export const NoteFromUs: React.FC = () => {
     <section
       aria-label="A note from us"
       id="note"
-      className="relative w-full py-24 md:py-32 overflow-hidden bg-[#d6e6f5]"
+      className="relative w-full py-24 md:py-32 overflow-hidden bg-[#D9DFF3]"
       style={{ backgroundImage: `url('/sky/arch-bloom.jpg')`, backgroundSize: 'cover', backgroundPosition: 'center' }}
     >
       <div className="absolute inset-0 bg-white/15" />
@@ -25,10 +25,10 @@ export const NoteFromUs: React.FC = () => {
           <Bloom variant={2} className="w-20 md:w-28 -bottom-8 -left-4 md:-left-10 z-20" delay={0.3} />
 
           <div className="relative glass-sky px-7 py-14 sm:p-14 md:p-20 rounded-t-[220px] rounded-b-[40px] text-center">
-            <div className="absolute inset-3 sm:inset-4 border border-[#5b9bd5]/30 rounded-t-[208px] rounded-b-[30px] pointer-events-none" />
+            <div className="absolute inset-3 sm:inset-4 border border-[#7186C8]/30 rounded-t-[208px] rounded-b-[30px] pointer-events-none" />
 
             <div className="flex justify-center mb-6 mt-6">
-              <Heart className="w-6 h-6 text-[#5b9bd5] fill-[#5b9bd5]/20" strokeWidth={1.2} />
+              <Heart className="w-6 h-6 text-[#7186C8] fill-[#7186C8]/20" strokeWidth={1.2} />
             </div>
 
             <SkyHeading as="h3" className="text-5xl md:text-7xl mb-8">Our Hearts Are Full</SkyHeading>
@@ -41,8 +41,8 @@ export const NoteFromUs: React.FC = () => {
             </p>
 
             <SkyOrnament className="mt-12" />
-            <p className="mt-6 text-[#2f6aa3] font-sans tracking-[0.3em] uppercase text-[10px] md:text-xs">With love always</p>
-            <p className="font-names text-sky-shimmer text-5xl md:text-6xl mt-2">Nethmi &amp; Ravindu</p>
+            <p className="mt-6 text-[#4E62A6] font-sans tracking-[0.3em] uppercase text-[10px] md:text-xs">With love always</p>
+            <p className="font-names text-sky-shimmer text-5xl md:text-6xl mt-2">Dayara &amp; Lasindu</p>
           </div>
         </motion.div>
       </div>

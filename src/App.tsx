@@ -30,7 +30,7 @@ export default function App() {
   const [isMusicPlaying, setIsMusicPlaying] = useState(false);
   const audioRef = useRef<HTMLAudioElement | null>(null);
 
-  const weddingDate = new Date('2027-01-20T08:15:00+05:30');
+  const weddingDate = new Date('2027-02-11T09:00:00+05:30');
 
   const startMusic = () => {
     if (audioRef.current && !isMusicPlaying) {
@@ -70,7 +70,7 @@ export default function App() {
   }, [isMusicPlaying]);
 
   return (
-    <div className="relative min-h-screen font-sans selection:bg-[#5b9bd5] selection:text-white overflow-x-hidden bg-brand-ivory">
+    <div className="relative min-h-screen font-sans selection:bg-[#7186C8] selection:text-white overflow-x-hidden bg-brand-ivory">
       <FloatingPetals />
       
       {/* Background Music */}
@@ -112,9 +112,9 @@ export default function App() {
             {/* Music Toggle Button */}
             <button
               onClick={toggleMusic}
-              className="fixed bottom-8 right-8 z-[60] w-14 h-14 glass rounded-full flex items-center justify-center text-brand-gold-deep hover:bg-[#2f6aa3] hover:text-white transition-all active:scale-90 shadow-2xl group"
+              className="fixed bottom-8 right-8 z-[60] w-14 h-14 glass rounded-full flex items-center justify-center text-brand-gold-deep hover:bg-[#4E62A6] hover:text-white transition-all active:scale-90 shadow-2xl group"
             >
-              <div className="absolute inset-0 rounded-full border border-[#5b9bd5]/40 scale-110 group-hover:scale-125 transition-transform" />
+              <div className="absolute inset-0 rounded-full border border-[#7186C8]/40 scale-110 group-hover:scale-125 transition-transform" />
               {isMusicPlaying ? <Volume2 className="w-6 h-6" /> : <VolumeX className="w-6 h-6" />}
             </button>
 

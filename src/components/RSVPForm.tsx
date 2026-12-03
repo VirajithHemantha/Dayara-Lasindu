@@ -3,13 +3,14 @@ import { submitToGoogleSheet } from '../googleSheets';
 import { Calendar, Phone } from 'lucide-react';
 import { motion } from 'motion/react';
 import { Bloom, SkyOrnament } from './SkyDecor';
+import { readGuestFromUrl } from '../guest';
 
 const fieldClass =
-  'w-full bg-white/80 text-[#1b3f66] border border-[#5b9bd5]/40 rounded-xl px-5 py-4 font-sans focus:ring-2 focus:ring-[#5b9bd5]/40 focus:border-[#2f6aa3] outline-none transition-all placeholder:text-[#24476b]/40';
-const labelClass = 'block text-[#2f6aa3] text-xs font-semibold uppercase tracking-[0.2em] mb-3';
+  'w-full bg-white/80 text-[#2F3C6E] border border-[#7186C8]/40 rounded-xl px-5 py-4 font-sans focus:ring-2 focus:ring-[#7186C8]/40 focus:border-[#4E62A6] outline-none transition-all placeholder:text-[#37447A]/40';
+const labelClass = 'block text-[#4E62A6] text-xs font-semibold uppercase tracking-[0.2em] mb-3';
 
 const Chevron = () => (
-  <svg className="w-5 h-5 absolute right-4 top-1/2 -translate-y-1/2 text-[#2f6aa3] pointer-events-none" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
+  <svg className="w-5 h-5 absolute right-4 top-1/2 -translate-y-1/2 text-[#4E62A6] pointer-events-none" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
     <path strokeLinecap="round" strokeLinejoin="round" d="M19 9l-7 7-7-7" />
   </svg>
 );
@@ -37,16 +38,13 @@ export const RSVPForm: React.FC = () => {
     setIsSubmitting(true);
     setError(null);
     try {
-      const searchParams = new URLSearchParams(window.location.search);
-      const inviteType = searchParams.get('invite') || 'both';
-
       const status = attending === 'yes' ? 'Accepts' : 'Declines';
       await submitToGoogleSheet('rsvp', {
         name,
         status,
         guestCount: attending === 'yes' ? guestCount : '0',
         message,
-        inviteType,
+        invitedAs: readGuestFromUrl(),
         submittedAt: new Date().toISOString(),
       });
       setSubmitted(true);
@@ -61,7 +59,7 @@ export const RSVPForm: React.FC = () => {
   return (
     <section
       id="rsvp"
-      className="w-full py-24 md:py-32 relative overflow-hidden bg-[#e3f0fa]"
+      className="w-full py-24 md:py-32 relative overflow-hidden bg-[#E6EAF7]"
       style={{ backgroundImage: `url('/sky/ornate-frame.jpg')`, backgroundSize: 'cover', backgroundPosition: 'center' }}
     >
       <div className="absolute inset-0 bg-white/20" />
@@ -133,22 +131,21 @@ export const RSVPForm: React.FC = () => {
               kindly respond
             </motion.p>
           </div>
-          <SkyOrnament label="By December 20, 2026" className="mt-2" />
+          <SkyOrnament label="By January 20, 2027" className="mt-2" />
           <p className="text-sm md:text-base text-ink font-serif italic mt-6 max-w-xl px-4 leading-relaxed">
             Where forever begins, and we’d love for you to be there. Please let us know if you'll be joining us on our special day.
           </p>
           <div className="mt-6 flex flex-col sm:flex-row items-center gap-3 sm:gap-6">
             {[
-              { n: 'Ravindu', t: '0771234567', tel: '+94771234567' },
-              { n: 'Nethmi', t: '0777654321', tel: '+94777654321' },
+              { t: '0719069229', tel: '+94719069229' },
+              { t: '0762986570', tel: '+94762986570' },
             ].map((c) => (
               <a
-                key={c.n}
+                key={c.t}
                 href={`tel:${c.tel}`}
-                className="glass-sky inline-flex items-center gap-3 px-5 py-2.5 rounded-full text-[#1b3f66] hover:scale-105 transition-transform"
+                className="glass-sky inline-flex items-center gap-3 px-5 py-2.5 rounded-full text-[#2F3C6E] hover:scale-105 transition-transform"
               >
-                <Phone className="w-4 h-4 text-[#2f6aa3]" />
-                <span className="text-xs tracking-[0.2em] uppercase font-medium">{c.n}</span>
+                <Phone className="w-4 h-4 text-[#4E62A6]" />
                 <span className="font-serif">{c.t}</span>
               </a>
             ))}
@@ -163,7 +160,7 @@ export const RSVPForm: React.FC = () => {
           transition={{ duration: 0.8, delay: 0.2 }}
         >
           <div className="relative glass-sky p-7 sm:p-12 md:p-16 rounded-[40px]">
-            <div className="absolute inset-3 sm:inset-4 border border-[#5b9bd5]/25 rounded-[30px] pointer-events-none" />
+            <div className="absolute inset-3 sm:inset-4 border border-[#7186C8]/25 rounded-[30px] pointer-events-none" />
 
             {submitted ? (
               <div className="text-center py-10 relative">
@@ -201,7 +198,7 @@ export const RSVPForm: React.FC = () => {
                           className={`rounded-xl px-3 py-4 text-xs sm:text-sm font-medium tracking-wide border transition-all ${
                             attending === o.v
                               ? 'btn-sky border-transparent'
-                              : 'bg-white/80 text-[#1b3f66] border-[#5b9bd5]/40 hover:border-[#2f6aa3]'
+                              : 'bg-white/80 text-[#2F3C6E] border-[#7186C8]/40 hover:border-[#4E62A6]'
                           }`}
                         >
                           {o.l}
@@ -260,10 +257,10 @@ export const RSVPForm: React.FC = () => {
                   </button>
 
                   <a
-                    href="https://www.google.com/calendar/render?action=TEMPLATE&text=Nethmi+%26+Ravindu+Wedding&dates=20270120T024500Z/20270120T100000Z&details=We+are+excited+to+celebrate+with+you!&location=The+Regent+Ballroom,+Earl's+Regency,+Kandy&sf=true&output=xml"
+                    href="https://www.google.com/calendar/render?action=TEMPLATE&text=Dayara+%26+Lasindu+Wedding&dates=20270211T033000Z/20270211T103000Z&details=We+are+excited+to+celebrate+with+you!&location=Motel+Vintage,+Beliatta&sf=true&output=xml"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="w-full flex items-center justify-center rounded-full border border-[#2f6aa3]/40 bg-white/70 py-4 text-[#2f6aa3] hover:bg-white transition-all"
+                    className="w-full flex items-center justify-center rounded-full border border-[#4E62A6]/40 bg-white/70 py-4 text-[#4E62A6] hover:bg-white transition-all"
                   >
                     <Calendar className="mr-3 h-4 w-4" />
                     <span className="text-xs sm:text-sm font-semibold uppercase tracking-[0.2em]">Add to Google Calendar</span>

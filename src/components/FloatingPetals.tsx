@@ -38,7 +38,7 @@ export const FloatingPetals: React.FC = () => {
           key={p.id}
           src={`/sky/flower-${p.variant}.png`}
           alt=""
-          className="absolute top-0 left-0 drop-shadow-[0_4px_8px_rgba(47,106,163,0.3)]"
+          className="absolute top-0 left-0 drop-shadow-[0_4px_8px_rgba(78,98,166,0.3)]"
           style={{ width: p.size, height: p.size }}
           initial={{ x: `${p.x}vw`, y: '-10vh', rotate: p.rotation, opacity: 0 }}
           animate={{

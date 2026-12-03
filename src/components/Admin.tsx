@@ -1,166 +1,143 @@
-import React, { useState } from 'react';
-import { Check, Link as LinkIcon, FileText } from 'lucide-react';
+import React, { useEffect, useState } from 'react';
+import { Check, Copy, FileText, Link as LinkIcon, Sparkles } from 'lucide-react';
+import { PREFIXES, Prefix, buildGuestLink, buildInviteMessage, getGreeting } from '../guest';
+
+interface Generated {
+  link: string;
+  greeting: string;
+  message: string;
+}
+
+const fieldClass =
+  'w-full h-12 px-4 rounded-xl border border-[#A3B2E0] bg-[#F0F2FA] text-[#2F3C6E] focus:border-[#4E62A6] focus:ring-1 focus:ring-[#4E62A6] outline-none transition-all';
+const labelClass = 'block text-xs font-medium text-[#4E62A6] uppercase tracking-[0.2em] mb-2';
 
 export const Admin: React.FC = () => {
-  const [prefix, setPrefix] = useState('Mr.');
+  const [prefix, setPrefix] = useState<Prefix>('Mr.');
   const [guestName, setGuestName] = useState('');
-  const [inviteType, setInviteType] = useState('both');
-  const [linkCopied, setLinkCopied] = useState(false);
-  const [messageCopied, setMessageCopied] = useState(false);
+  const [generated, setGenerated] = useState<Generated | null>(null);
+  const [toast, setToast] = useState('');
 
-  const getDisplayName = (p: string, n: string) => {
-    const trimmedName = n.trim();
-    if (!trimmedName) return '';
+  // Any edit after generating makes the old link stale, so copying is locked until regenerated.
+  useEffect(() => setGenerated(null), [prefix, guestName]);
 
-    switch (p) {
-      case 'Mr.': return `Mr. ${trimmedName}`;
-      case 'Mrs.': return `Mrs. ${trimmedName}`;
-      case 'Miss': return `Miss ${trimmedName}`;
-      case 'Mr. & Mrs.': return `Mr. & Mrs. ${trimmedName}`;
-      case 'Family': return `${trimmedName} and Family`;
-      case 'Dear': return trimmedName; // Handled specially in greeting
-      default: return `${p} ${trimmedName}`;
-    }
-  };
+  useEffect(() => {
+    if (!toast) return;
+    const t = setTimeout(() => setToast(''), 2000);
+    return () => clearTimeout(t);
+  }, [toast]);
 
-  const getGreeting = (p: string, n: string) => {
-    const trimmedName = n.trim();
-    if (!trimmedName) return '';
-
-    if (p === 'Dear') {
-      return `Dear ${trimmedName}`;
-    }
-    return `Dear ${getDisplayName(p, n)}`;
-  };
-
-  const baseUrl = window.location.origin;
-
-  const displayName = getDisplayName(prefix, guestName);
-
-  const generatedLink = guestName.trim()
-    ? `${baseUrl}/${encodeURIComponent(guestName.trim())}?prefix=${encodeURIComponent(prefix)}${inviteType !== 'both' ? `&invite=${inviteType}` : ''}`
-    : baseUrl;
-
-  const getInviteText = (type: string) => {
-    if (type === 'wedding') return 'wedding ceremony';
-    if (type === 'homecoming') return 'homecoming celebration';
-    return 'wedding and homecoming';
-  };
-
-  const generatedMessage = guestName.trim() ? `${getGreeting(prefix, guestName)} ❤️\n\nWith joyful hearts, we warmly invite you to celebrate one of the most special days of our lives as we begin our journey together.\n\nPlease view our ${getInviteText(inviteType)} invitation and all the event details through the link below 🌐:\n\n${generatedLink}\n\nYour presence would truly mean the world to us, and we would be honored to celebrate this beautiful moment together.\n\nWith love,\n❤️ Nethmi & Ravindu` : '';
-
-  const handleCopyLink = async () => {
+  const handleGenerate = (e: React.FormEvent) => {
+    e.preventDefault();
     if (!guestName.trim()) return;
-    try {
-      await navigator.clipboard.writeText(generatedLink);
-      setLinkCopied(true);
-      setTimeout(() => setLinkCopied(false), 2000);
-    } catch (err) {
-      console.error('Failed to copy text: ', err);
-    }
+    const link = buildGuestLink(window.location.origin, prefix, guestName);
+    setGenerated({ link, greeting: getGreeting(prefix, guestName), message: buildInviteMessage(prefix, guestName, link) });
   };
 
-  const handleCopyMessage = async () => {
-    if (!guestName.trim()) return;
+  const copy = async (text: string, note: string) => {
     try {
-      await navigator.clipboard.writeText(generatedMessage);
-      setMessageCopied(true);
-      setTimeout(() => setMessageCopied(false), 2000);
-    } catch (err) {
-      console.error('Failed to copy text: ', err);
+      await navigator.clipboard.writeText(text);
+      setToast(note);
+    } catch {
+      setToast('Copy failed: select the text and copy it manually');
     }
   };
 
   return (
-    <div className="min-h-screen bg-brand-ivory text-stone-800 p-6 md:p-12 font-sans flex items-center justify-center">
-      <div className="max-w-2xl w-full bg-white rounded-3xl shadow-xl p-8 border border-[#D4AF37]/30">
-        <h1 className="text-3xl font-serif text-center mb-8 text-stone-800">Wedding Invitation Link Generator</h1>
+    <div className="min-h-screen bg-[#ECEFF9] p-4 sm:p-8 md:p-12 font-sans flex items-center justify-center">
+      <div className="max-w-2xl w-full bg-white rounded-3xl shadow-xl p-6 sm:p-10 border border-[#A3B2E0]/50">
+        <h1 className="text-2xl sm:text-3xl font-serif text-center text-[#2F3C6E]">Invitation Link Generator</h1>
+        <p className="text-center text-sm text-[#4E62A6] mt-2 mb-8">Lasindu &amp; Dayara · Wedding</p>
 
-        <div className="space-y-6">
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <div className="space-y-2">
-              <label className="text-sm font-medium text-stone-600 uppercase tracking-widest">Prefix</label>
-              <select
-                value={prefix}
-                onChange={(e) => setPrefix(e.target.value)}
-                className="w-full h-12 px-4 rounded-xl border border-stone-200 bg-stone-50 focus:border-[#D4AF37] focus:ring-1 focus:ring-[#D4AF37] outline-none transition-all"
-              >
-                <option value="Mr.">Mr.</option>
-                <option value="Mrs.">Mrs.</option>
-                <option value="Miss">Miss</option>
-                <option value="Mr. & Mrs.">Mr. & Mrs.</option>
-                <option value="Family">Family</option>
-                <option value="Dear">Dear</option>
+        <form onSubmit={handleGenerate} className="space-y-6">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-6">
+            <div>
+              <label htmlFor="prefix" className={labelClass}>Select Prefix</label>
+              <select id="prefix" value={prefix} onChange={(e) => setPrefix(e.target.value as Prefix)} className={fieldClass}>
+                {PREFIXES.map((p) => (
+                  <option key={p} value={p}>{p}</option>
+                ))}
               </select>
             </div>
-
-            <div className="md:col-span-2 space-y-2">
-              <label className="text-sm font-medium text-stone-600 uppercase tracking-widest">Guest Name</label>
+            <div className="sm:col-span-2">
+              <label htmlFor="guest" className={labelClass}>Guest Name</label>
               <input
+                id="guest"
                 type="text"
                 placeholder="e.g. Sanjaya"
                 value={guestName}
                 onChange={(e) => setGuestName(e.target.value)}
-                className="w-full h-12 px-4 rounded-xl border border-stone-200 bg-stone-50 focus:border-[#D4AF37] focus:ring-1 focus:ring-[#D4AF37] outline-none transition-all"
+                className={fieldClass}
+                autoComplete="off"
               />
             </div>
           </div>
 
-          <div className="space-y-2">
-            <label className="text-sm font-medium text-stone-600 uppercase tracking-widest">Invite Type</label>
-            <select
-              value={inviteType}
-              onChange={(e) => setInviteType(e.target.value)}
-              className="w-full h-12 px-4 rounded-xl border border-stone-200 bg-stone-50 focus:border-[#D4AF37] focus:ring-1 focus:ring-[#D4AF37] outline-none transition-all"
-            >
-              <option value="both">Both (Wedding & Homecoming)</option>
-              <option value="wedding">Wedding Only</option>
-              <option value="homecoming">Homecoming Only</option>
-            </select>
+          <button
+            type="submit"
+            disabled={!guestName.trim()}
+            className="w-full h-12 flex items-center justify-center gap-2 rounded-xl bg-[#4E62A6] hover:bg-[#2F3C6E] text-white font-medium tracking-wide shadow-md transition-all disabled:opacity-50 disabled:cursor-not-allowed"
+          >
+            <Sparkles className="w-4 h-4" /> Generate Link
+          </button>
+        </form>
+
+        <div className="mt-8 pt-8 border-t border-[#A3B2E0]/40 space-y-6">
+          <div>
+            <span className={labelClass}>Greeting Preview</span>
+            <p className="min-h-12 px-4 py-3 rounded-xl bg-[#F0F2FA] border border-[#D5DCF2] font-serif text-lg text-[#2F3C6E]">
+              {generated ? `${generated.greeting} ❤️` : <span className="text-[#7186C8]/70 text-sm font-sans">Generate a link to preview the greeting</span>}
+            </p>
           </div>
 
-          <div className="pt-6 border-t border-stone-100 space-y-4">
-            <div className="space-y-2">
-              <label className="text-sm font-medium text-stone-600 uppercase tracking-widest">Generated Link</label>
-              <div className="flex flex-col sm:flex-row gap-2">
-                <input
-                  type="text"
-                  readOnly
-                  value={guestName.trim() ? generatedLink : ''}
-                  className="w-full h-12 px-4 rounded-xl border border-stone-200 bg-stone-50 text-stone-500 text-sm outline-none"
-                />
-                <button
-                  onClick={handleCopyLink}
-                  disabled={!guestName.trim()}
-                  className="h-12 px-6 flex items-center justify-center gap-2 bg-stone-800 hover:bg-black text-[#D4AF37] disabled:opacity-50 disabled:cursor-not-allowed rounded-xl font-medium transition-all sm:min-w-[140px]"
-                >
-                  {linkCopied ? <Check className="w-4 h-4" /> : <LinkIcon className="w-4 h-4" />}
-                  {linkCopied ? 'Copied!' : 'Copy Link Only'}
-                </button>
-              </div>
-            </div>
-
-            <div className="space-y-2">
-              <label className="text-sm font-medium text-stone-600 uppercase tracking-widest">Full Message Template</label>
-              <textarea
+          <div>
+            <span className={labelClass}>Generated Link</span>
+            <div className="flex flex-col sm:flex-row gap-2">
+              <input
+                type="text"
                 readOnly
-                value={generatedMessage}
-                rows={12}
-                className="w-full p-4 rounded-xl border border-stone-200 bg-stone-50 text-stone-600 text-sm outline-none resize-none"
+                value={generated?.link ?? ''}
+                onFocus={(e) => e.target.select()}
+                className="flex-1 h-12 px-4 rounded-xl border border-[#D5DCF2] bg-[#F0F2FA] text-[#2F3C6E] text-sm outline-none"
               />
               <button
-                onClick={handleCopyMessage}
-                disabled={!guestName.trim()}
-                className="w-full h-12 mt-2 flex items-center justify-center gap-2 bg-[#D4AF37] hover:bg-[#C5A030] disabled:opacity-50 disabled:cursor-not-allowed text-white rounded-xl font-medium shadow-lg hover:shadow-xl transition-all"
+                type="button"
+                onClick={() => generated && copy(generated.link, 'Link copied!')}
+                disabled={!generated}
+                className="h-12 px-5 flex items-center justify-center gap-2 rounded-xl border border-[#4E62A6] text-[#4E62A6] hover:bg-[#4E62A6] hover:text-white font-medium transition-all disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:bg-transparent disabled:hover:text-[#4E62A6]"
               >
-                {messageCopied ? <Check className="w-5 h-5" /> : <FileText className="w-5 h-5" />}
-                {messageCopied ? 'Message Copied!' : 'Copy Full Message'}
+                <LinkIcon className="w-4 h-4" /> Copy Link Only
               </button>
             </div>
           </div>
+
+          <div>
+            <span className={labelClass}>Full Message</span>
+            <textarea
+              readOnly
+              value={generated?.message ?? ''}
+              rows={13}
+              className="w-full p-4 rounded-xl border border-[#D5DCF2] bg-[#F0F2FA] text-[#2F3C6E] text-sm outline-none resize-none"
+            />
+            <button
+              type="button"
+              onClick={() => generated && copy(generated.message, 'Message copied!')}
+              disabled={!generated}
+              className="w-full h-12 mt-2 flex items-center justify-center gap-2 rounded-xl bg-[#C9A54C] hover:bg-[#b8933a] text-white font-medium shadow-md transition-all disabled:opacity-40 disabled:cursor-not-allowed"
+            >
+              <FileText className="w-4 h-4" /> Copy Full Message
+            </button>
+          </div>
         </div>
+      </div>
+
+      <div
+        role="status"
+        aria-live="polite"
+        className={`fixed bottom-6 left-1/2 -translate-x-1/2 flex items-center gap-2 px-5 py-3 rounded-full bg-[#2F3C6E] text-white text-sm shadow-lg transition-all duration-300 ${toast ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4 pointer-events-none'}`}
+      >
+        {toast.startsWith('Copy failed') ? <Copy className="w-4 h-4" /> : <Check className="w-4 h-4" />} {toast}
       </div>
     </div>
   );
 };
-

@@ -2,7 +2,8 @@ type SheetName = 'rsvp' | 'wishes';
 
 type SheetPayload = Record<string, string | number>;
 
-const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbymVLg4zPpxa5aQhBE3BZ8DpW6XG0_jcxeJBTtqp1aKWtgdY71KAprLTS2xfy7IB0zy/exec";
+// Paste the Web app URL (ends in /exec) from google-apps-script/code.gs deployment here.
+const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzwUak8ZouUPiN77c_oyq9Cw-Eubc73CeeSO3802U3HnSCQrNVdcbrOAg6_opI2OddSsg/exec';
 
 export async function submitToGoogleSheet(sheet: SheetName, payload: SheetPayload): Promise<void> {
   if (!GOOGLE_SCRIPT_URL) {
