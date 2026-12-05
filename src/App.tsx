@@ -32,10 +32,12 @@ export default function App() {
 
   const weddingDate = new Date('2027-02-11T09:00:00+05:30');
 
+  // Browsers only allow sound after the guest's first tap, so this runs inside
+  // that tap. isMusicPlaying is set by the <audio> onPlay event, only once it really plays.
   const startMusic = () => {
-    if (audioRef.current && !isMusicPlaying) {
-      audioRef.current.play().catch(err => console.log("Audio play blocked: ", err));
-      setIsMusicPlaying(true);
+    const audio = audioRef.current;
+    if (audio && audio.paused) {
+      audio.play().catch(err => console.log("Audio play blocked: ", err));
     }
   };
 
@@ -50,24 +52,17 @@ export default function App() {
     }
   };
 
+  // Fallback: if the music didn't start from the Open Invitation tap, start it on the
+  // guest's first tap or key press. Runs once, so pausing with the music button sticks.
   useEffect(() => {
+    const events = ['pointerdown', 'touchend', 'keydown'] as const;
     const handleFirstInteraction = () => {
       startMusic();
-      window.removeEventListener('click', handleFirstInteraction);
-      window.removeEventListener('scroll', handleFirstInteraction);
-      window.removeEventListener('touchstart', handleFirstInteraction);
+      events.forEach(ev => window.removeEventListener(ev, handleFirstInteraction));
     };
-
-    window.addEventListener('click', handleFirstInteraction);
-    window.addEventListener('scroll', handleFirstInteraction, { passive: true });
-    window.addEventListener('touchstart', handleFirstInteraction, { passive: true });
-
-    return () => {
-      window.removeEventListener('click', handleFirstInteraction);
-      window.removeEventListener('scroll', handleFirstInteraction);
-      window.removeEventListener('touchstart', handleFirstInteraction);
-    };
-  }, [isMusicPlaying]);
+    events.forEach(ev => window.addEventListener(ev, handleFirstInteraction, { passive: true }));
+    return () => events.forEach(ev => window.removeEventListener(ev, handleFirstInteraction));
+  }, []);
 
   return (
     <div className="relative min-h-screen font-sans selection:bg-[#7186C8] selection:text-white overflow-x-hidden bg-brand-ivory">
@@ -79,6 +74,7 @@ export default function App() {
         src="/paulyudin-wedding-485932.mp3"
         loop
         autoPlay
+        preload="auto"
         onPlay={() => setIsMusicPlaying(true)}
         onPause={() => setIsMusicPlaying(false)}
       />
@@ -91,11 +87,13 @@ export default function App() {
             transition={{ duration: 1 }}
             className="fixed inset-0 z-50"
           >
-            <IntroOverlay onEnter={() => {
-              setShowIntro(false);
-              setShowMain(true);
-              startMusic();
-            }} />
+            <IntroOverlay
+              onOpen={startMusic}
+              onEnter={() => {
+                setShowIntro(false);
+                setShowMain(true);
+              }}
+            />
           </motion.div>
         )}
       </AnimatePresence>

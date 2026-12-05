@@ -3,13 +3,16 @@ import { motion, AnimatePresence } from 'motion/react';
 
 interface IntroOverlayProps {
   onEnter: () => void;
+  /** Called inside the tap itself, so the browser allows music to start. */
+  onOpen?: () => void;
 }
 
-export const IntroOverlay: React.FC<IntroOverlayProps> = ({ onEnter }) => {
+export const IntroOverlay: React.FC<IntroOverlayProps> = ({ onEnter, onOpen }) => {
   const videoRef = useRef<HTMLVideoElement>(null);
   const [isPlaying, setIsPlaying] = useState(false);
 
   const handlePlay = () => {
+    onOpen?.();
     if (videoRef.current) {
       setIsPlaying(true);
       videoRef.current.play().catch((e) => {

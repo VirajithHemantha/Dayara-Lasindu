@@ -5,6 +5,8 @@ import { Bloom, SkyHeading, SkyOrnament } from './SkyDecor';
 
 const timeline = [
   { time: '09:00 AM', label: 'Guest Arrivals' },
+  { time: '09:26 AM', label: 'Poruwa Ceremony' },
+  { time: '04:30 PM', label: 'Departure' },
 ];
 
 export const HomecomingDetails: React.FC = () => {
