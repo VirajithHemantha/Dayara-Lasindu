@@ -5,6 +5,19 @@ type SheetPayload = Record<string, string | number>;
 // Paste the Web app URL (ends in /exec) from google-apps-script/code.gs deployment here.
 const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzwUak8ZouUPiN77c_oyq9Cw-Eubc73CeeSO3802U3HnSCQrNVdcbrOAg6_opI2OddSsg/exec';
 
+export interface SheetWish {
+  name: string;
+  wish: string;
+  time: string;
+}
+
+/** Wishes from the couple's Google Sheet ("Wishes" tab), newest first. */
+export async function fetchWishesFromSheet(): Promise<SheetWish[]> {
+  const res = await fetch(`${GOOGLE_SCRIPT_URL}?action=wishes&t=${Date.now()}`);
+  const data = await res.json();
+  return data && data.ok && Array.isArray(data.wishes) ? data.wishes : [];
+}
+
 export async function submitToGoogleSheet(sheet: SheetName, payload: SheetPayload): Promise<void> {
   if (!GOOGLE_SCRIPT_URL) {
     throw new Error('Missing GOOGLE_SCRIPT_URL');

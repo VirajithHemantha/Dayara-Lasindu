@@ -1,14 +1,12 @@
 import React, { useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { Heart, Quote, Send } from 'lucide-react';
-import { addDoc, collection, limit, onSnapshot, query, serverTimestamp, Timestamp, where } from 'firebase/firestore';
-import { db } from '../firebase';
-import { submitToGoogleSheet } from '../googleSheets';
+import { fetchWishesFromSheet, submitToGoogleSheet } from '../googleSheets';
 import { Bloom, SkyHeading, SkyOrnament } from './SkyDecor';
 
-// The Firestore project may be shared with other invitation sites, so every wish
-// is tagged and only this couple's wishes are shown.
-const COUPLE_ID = 'dayara-lasindu-2027';
+// Wishes live in the couple's Google Sheet ("Wishes" tab). Deleting a row there
+// removes it from this wall on the next refresh.
+const REFRESH_MS = 60_000;
 
 interface Wish {
   id: string;
@@ -32,28 +30,29 @@ export const Wishes: React.FC = () => {
   const [error, setError] = useState<string | null>(null);
   const [showAll, setShowAll] = useState(false);
 
-  // Live wall of wishes (sorted client-side to avoid needing a composite index)
+  // Wall of wishes from the Google Sheet, refreshed every minute while the page is open.
   useEffect(() => {
-    const q = query(collection(db, 'wishes'), where('couple', '==', COUPLE_ID), limit(200));
-    const unsub = onSnapshot(
-      q,
-      (snap) => {
-        const list = snap.docs.map((d) => {
-          const data = d.data();
-          const ts = data.createdAt as Timestamp | null;
-          return {
-            id: d.id,
-            name: String(data.name ?? ''),
-            message: String(data.message ?? ''),
-            createdAt: ts?.toDate ? ts.toDate() : new Date(),
-          };
-        });
-        list.sort((a, b) => b.createdAt.getTime() - a.createdAt.getTime());
-        setWishes(list);
-      },
-      (err) => console.error('Wishes listener failed', err)
-    );
-    return unsub;
+    let cancelled = false;
+    const load = () =>
+      fetchWishesFromSheet()
+        .then((rows) => {
+          if (cancelled) return;
+          setWishes(
+            rows.map((r, i) => ({
+              id: `${r.time}-${i}`,
+              name: r.name,
+              message: r.wish,
+              createdAt: Number.isNaN(Date.parse(r.time)) ? new Date() : new Date(r.time),
+            }))
+          );
+        })
+        .catch((err) => console.error('Could not load wishes', err));
+    load();
+    const timer = setInterval(load, REFRESH_MS);
+    return () => {
+      cancelled = true;
+      clearInterval(timer);
+    };
   }, []);
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -67,16 +66,10 @@ export const Wishes: React.FC = () => {
     setIsSubmitting(true);
     setError(null);
     try {
-      await addDoc(collection(db, 'wishes'), {
-        name: n.slice(0, 99),
-        message: m.slice(0, 999),
-        couple: COUPLE_ID,
-        createdAt: serverTimestamp(),
-      });
-      // Keep a copy in the couple's Google Sheet as well (best effort)
-      submitToGoogleSheet('wishes', { name: n, wish: m, submittedAt: new Date().toISOString() }).catch((err) =>
-        console.error('Sheet copy failed', err)
-      );
+      const now = new Date();
+      await submitToGoogleSheet('wishes', { name: n.slice(0, 99), wish: m.slice(0, 999), submittedAt: now.toISOString() });
+      // Show it straight away; the next refresh replaces it with the sheet's copy.
+      setWishes((prev) => [{ id: `local-${now.getTime()}`, name: n, message: m, createdAt: now }, ...prev]);
       setSent(true);
       setName('');
       setMessage('');

@@ -16,6 +16,9 @@
  *   rsvp   payload: { name, status, guestCount, message, invitedAs, submittedAt }
  *   wishes payload: { name, wish, submittedAt }
  * The "RSVP" and "Wishes" tabs and their header rows are created automatically.
+ *
+ * The site reads the wishes wall with GET ?action=wishes (newest first).
+ * To remove a wish from the website, delete its row in the "Wishes" tab.
  */
 
 const SPREADSHEET_ID = '1blQ7HoxFsB8thmUATl8LatTGpiLqRkWgqxi9M0aFPGo';
@@ -57,8 +60,35 @@ function doPost(e) {
   }
 }
 
-function doGet() {
+function doGet(e) {
+  const action = String((e && e.parameter && e.parameter.action) || '').toLowerCase();
+  if (action === 'wishes') {
+    try {
+      return json_({ ok: true, wishes: readWishes_() });
+    } catch (err) {
+      return json_({ ok: false, error: String((err && err.message) || err) });
+    }
+  }
   return json_({ ok: true, service: 'lasindu-dayara-wedding', time: new Date().toISOString() });
+}
+
+/** Rows of the Wishes tab as { name, wish, time }, newest first (max 300). */
+function readWishes_() {
+  const sheet = getSheet_(SHEETS.wishes);
+  const last = sheet.getLastRow();
+  if (last < 2) return [];
+  const rows = sheet.getRange(2, 1, last - 1, 4).getValues();
+  const wishes = [];
+  rows.forEach((r) => {
+    const name = String(r[1] || '').trim();
+    const wish = String(r[2] || '').trim();
+    if (!name || !wish) return; // skip blank / half-deleted rows
+    const iso = String(r[3] || '').trim();
+    const time = iso || (r[0] instanceof Date ? r[0].toISOString() : String(r[0] || ''));
+    wishes.push({ name: name, wish: wish, time: time });
+  });
+  wishes.sort((a, b) => (Date.parse(b.time) || 0) - (Date.parse(a.time) || 0));
+  return wishes.slice(0, 300);
 }
 
 function getSheet_(config) {
